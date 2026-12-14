@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#140826" />
+  <title>TODAY IS YOUR SPECIAL DAY ✨</title>
+
+  <!-- Typography: Editorial Serif, Calligraphic Script & Clean UI Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Persistent Ambient Atmospheric Layers -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-vignette"></div>
+  </div>
+
+  <!-- Shared Three.js 3D Stage & 2D Butterfly/Botanical/Fireworks Canvas -->
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Lace / Champagne Filigree Corners -->
+  <div class="filigree-frame" aria-hidden="true">
+    <svg class="filigree filigree-tl" viewBox="0 0 120 120" fill="none">
+      <path d="M8 112 C8 54, 54 8, 112 8" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.45"/>
+      <path d="M18 92 C22 52, 52 22, 92 18" stroke="url(#goldGrad)" stroke-width="0.7" stroke-dasharray="3 4" stroke-opacity="0.35"/>
+      <circle cx="14" cy="14" r="2.2" fill="#e7c582" fill-opacity="0.6"/>
+      <defs>
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="120" y2="120">
+          <stop offset="0%" stop-color="#f8e5b6"/>
+          <stop offset="100%" stop-color="#cbb6ff"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <svg class="filigree filigree-br" viewBox="0 0 120 120" fill="none">
+      <path d="M112 8 C112 66, 66 112, 8 112" stroke="url(#goldGrad2)" stroke-width="1" stroke-opacity="0.45"/>
+      <path d="M102 28 C98 68, 68 98, 28 102" stroke="url(#goldGrad2)" stroke-width="0.7" stroke-dasharray="3 4" stroke-opacity="0.35"/>
+      <circle cx="106" cy="106" r="2.2" fill="#e7c582" fill-opacity="0.6"/>
+      <defs>
+        <linearGradient id="goldGrad2" x1="120" y1="120" x2="0" y2="0">
+          <stop offset="0%" stop-color="#f8e5b6"/>
+          <stop offset="100%" stop-color="#cbb6ff"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- Persistent Top HUD: Navigation & Vinyl Music Controller -->
+  <header class="top-hud" role="banner">
+    <div class="hud-left">
+      <button
+        id="btn-prev-scene"
+        class="hud-pill-btn hidden"
+        type="button"
+        aria-label="Go to previous scene"
+      >
+        <span class="btn-arrow" aria-hidden="true">←</span>
+        <span class="btn-label">Back</span>
+      </button>
+
+      <div class="scene-progress" aria-label="Experience progress">
+        <span id="scene-counter" class="scene-counter">01 / 08</span>
+        <div id="scene-dots" class="scene-dots" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <div id="music-widget" class="vinyl-player" aria-label="Background music controls">
+        <button
+          id="btn-music-toggle"
+          class="vinyl-disc-btn"
+          type="button"
+          aria-label="Play or pause birthday music"
+          title="Play / Pause Music"
+        >
+          <span class="vinyl-disc" id="vinyl-disc">
+            <span class="vinyl-grooves"></span>
+            <span class="vinyl-label"></span>
+            <span class="vinyl-spindle"></span>
+          </span>
+        </button>
+
+        <div class="music-meta">
+          <span id="music-status-text" class="music-status">Tap to Start Music</span>
+          <div class="music-actions">
+            <button
+              id="btn-mute"
+              class="icon-btn"
+              type="button"
+              aria-label="Mute or unmute audio"
+              title="Mute / Unmute"
+            >
+              <svg id="icon-sound-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+            </button>
+
+            <input
+              id="volume-slider"
+              class="volume-slider"
+              type="range"
+              min="0"
+              max="1"
+              step="0.02"
+              value="0.72"
+              aria-label="Music volume"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div id="audio-missing-note" class="audio-notice hidden" role="status">
+        <span>Audio pending: add complete MP3 at <code>assets/music/birthday_song.mp3</code></span>
+        <button id="btn-dismiss-audio-note" type="button" aria-label="Dismiss audio notice">×</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Multi-Scene Interactive Stage (Zero Page Reload / Zero Scroll Page) -->
+  <main id="stage" class="stage-viewport">
+
+    <!-- SCENE 01 — MAGICAL WELCOME -->
+    <section id="scene-1" class="scene is-active" data-scene="1" aria-label="Magical Welcome">
+      <div class="scene-inner scene-welcome-inner">
+        <div class="welcome-eyebrow" data-anim="fade-up">
+          <span class="sparkle-dot"></span>
+          <span>For Smruti</span>
+          <span class="sparkle-dot"></span>
+        </div>
+
+        <h1 class="display-title welcome-title" data-anim="title">
+          TODAY IS YOUR SPECIAL DAY <span class="emoji-keep gold-spark">✨</span>
+        </h1>
+
+        <div class="welcome-copy">
+          <p class="lead-line" data-anim="line-1">
+            Some days are special, but today is special because it's all about you.
+          </p>
+          <p class="sub-line" data-anim="line-2">
+            A little surprise is waiting for you...
+          </p>
+        </div>
+
+        <div class="cta-wrap" data-anim="cta">
+          <button id="btn-open-surprise" class="btn-primary btn-glow" type="button">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span class="btn-text">OPEN YOUR SURPRISE ❤️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 02 — INTERACTIVE 3D GIFT BOX -->
+    <section id="scene-2" class="scene" data-scene="2" aria-label="Interactive 3D Gift Box">
+      <div class="scene-inner scene-gift-inner">
+        <div class="gift-stage-spacer" id="gift-hitbox" role="button" tabindex="0" aria-label="Tap the 3D gift box to unwrap">
+          <span class="tap-hint" id="gift-tap-hint">Tap the gift box or button below</span>
+        </div>
+
+        <div class="gift-content-card glass-panel">
+          <p class="poetic-line" id="gift-line-1">
+            Every beautiful moment deserves a little surprise...
+          </p>
+          <p class="poetic-line accent-pink" id="gift-line-2">
+            And this one is made just for you. 💗
+          </p>
+
+          <div class="cta-wrap">
+            <button id="btn-unwrap-gift" class="btn-primary" type="button">
+              <span class="btn-shimmer" aria-hidden="true"></span>
+              <span class="btn-text" id="gift-btn-label">UNWRAP YOUR GIFT 🎁</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 03 — CINEMATIC PHOTO REVEAL -->
+    <section id="scene-3" class="scene" data-scene="3" aria-label="Cinematic Photo Reveal">
+      <div class="photo-ambient-bg" aria-hidden="true">
+        <img src="assets/photos/photo1_hero.jpg" alt="" />
+      </div>
+
+      <div class="scene-inner scene-photo-inner">
+        <div class="hero-frame-wrap" id="hero-frame-wrap">
+          <div class="hero-frame-3d" id="hero-frame-3d">
+            <div class="hero-frame-border">
+              <div class="hero-photo-viewport">
+                <img
+                  id="hero-portrait-img"
+                  src="assets/photos/photo1_hero.jpg"
+                  alt="Portrait of Smruti"
+                  class="hero-portrait is-blurred"
+                />
+                <div class="light-sweep" id="hero-light-sweep" aria-hidden="true"></div>
+              </div>
+              <div class="frame-corner tl"></div>
+              <div class="frame-corner tr"></div>
+              <div class="frame-corner bl"></div>
+              <div class="frame-corner br"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-reveal-copy">
+          <p class="poetic-line" id="photo-line-1">
+            Some smiles make everything feel a little more beautiful...
+          </p>
+          <p class="poetic-line accent-gold" id="photo-line-2">
+            And yours is one of them. ❤️
+          </p>
+
+          <div class="cta-wrap">
+            <button id="btn-to-letter" class="btn-primary" type="button">
+              <span class="btn-shimmer" aria-hidden="true"></span>
+              <span class="btn-text">A LITTLE MESSAGE FOR YOU 💌</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 04 — EMOTIONAL LETTER REVEAL -->
+    <section id="scene-4" class="scene" data-scene="4" aria-label="Emotional Letter Reveal">
+      <div class="scene-inner scene-letter-inner">
+        <!-- Closed 3D Envelope Stage -->
+        <div id="envelope-stage" class="envelope-stage">
+          <div
+            id="envelope-3d"
+            class="envelope-3d"
+            role="button"
+            tabindex="0"
+            aria-label="Open your personal birthday letter"
+          >
+            <div class="env-back"></div>
+            <div class="env-letter-peek">
+              <span class="peek-line"></span>
+              <span class="peek-line short"></span>
+            </div>
+            <div class="env-pocket"></div>
+            <div class="env-flap" id="env-flap"></div>
+            <div class="env-seal" id="env-seal">
+              <span>❤️</span>
+            </div>
+          </div>
+
+          <p class="env-prompt">A letter sealed from the heart</p>
+          <button id="btn-open-envelope" class="btn-primary" type="button">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span class="btn-text">OPEN THE LETTER 💌</span>
+          </button>
+        </div>
+
+        <!-- Unfolded Readable Letter Sheet -->
+        <div id="letter-sheet-wrap" class="letter-sheet-wrap hidden" aria-live="polite">
+          <div class="letter-paper" id="letter-paper">
+            <div class="letter-paper-header">
+              <span class="letter-ornament">✦</span>
+              <button id="btn-skip-typing" class="letter-skip-btn" type="button">
+                Show full letter
+              </button>
+            </div>
+
+            <div id="letter-scroll-area" class="letter-scroll-area">
+              <div id="letter-typed-body" class="letter-body"></div>
+              <div id="letter-signature-block" class="letter-signature-block hidden">
+                <p class="sig-closing">With lots of love,</p>
+                <p class="sig-name">
+                  <span class="handwritten-sig" id="handwritten-sig">Your Baby Tanuss</span>
+                  <span class="sig-heart" id="sig-heart">🥺❤️</span>
+                </p>
+              </div>
+            </div>
+
+            <div id="letter-cta-wrap" class="letter-cta-wrap hidden">
+              <button id="btn-to-gallery" class="btn-primary" type="button">
+                <span class="btn-shimmer" aria-hidden="true"></span>
+                <span class="btn-text">LET'S REVISIT SOME MOMENTS ✨</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 05 — PREMIUM MEMORIES GALLERY -->
+    <section id="scene-5" class="scene" data-scene="5" aria-label="Memories Gallery">
+      <div class="scene-inner scene-gallery-inner">
+        <div class="gallery-header">
+          <h2 class="section-heading">Little Moments, Beautiful Memories...</h2>
+          <p class="section-subheading">
+            No captions needed. Some moments are beautiful just the way they are.
+          </p>
+        </div>
+
+        <div class="gallery-deck-wrap">
+          <button
+            id="btn-gallery-prev"
+            class="gallery-nav-btn prev"
+            type="button"
+            aria-label="Previous memory photo"
+          >
+            ‹
+          </button>
+
+          <div id="gallery-viewport" class="gallery-viewport" aria-roledescription="carousel">
+            <div id="gallery-track" class="gallery-track"></div>
+          </div>
+
+          <button
+            id="btn-gallery-next"
+            class="gallery-nav-btn next"
+            type="button"
+            aria-label="Next memory photo"
+          >
+            ›
+          </button>
+        </div>
+
+        <div class="gallery-footer">
+          <div id="gallery-dots" class="gallery-dots" aria-label="Photo slide selector"></div>
+          <p class="gallery-hint">Tap any photo to enlarge • Swipe or use arrows</p>
+          <div class="cta-wrap">
+            <button id="btn-to-cake" class="btn-primary" type="button">
+              <span class="btn-shimmer" aria-hidden="true"></span>
+              <span class="btn-text">ONE LAST SURPRISE 🎂</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 06 — GRAND 3D BIRTHDAY CELEBRATION -->
+    <section id="scene-6" class="scene" data-scene="6" aria-label="Birthday Cake Celebration">
+      <div class="scene-inner scene-cake-inner">
+        <div class="cake-stage-spacer" id="cake-hitbox" role="button" tabindex="0" aria-label="Interactive 3D birthday cake"></div>
+
+        <div class="cake-content-card glass-panel">
+          <h2 class="section-heading cake-heading" id="cake-heading">
+            Today is all about YOU! <span class="emoji-keep">🎂</span>
+          </h2>
+          <p class="poetic-line" id="cake-subtitle">
+            Close your eyes, make a wish and let the magic begin...
+          </p>
+          <p class="celebration-banner hidden" id="celebration-banner">
+            <span class="gradient-text">HAPPIEST BIRTHDAY, SMRUTI!</span> <span class="emoji-keep">🎂❤️</span>
+          </p>
+
+          <div class="cta-wrap">
+            <button id="btn-make-wish" class="btn-primary btn-glow" type="button">
+              <span class="btn-shimmer" aria-hidden="true"></span>
+              <span class="btn-text" id="cake-btn-label">MAKE A WISH ✨</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 07 — FINAL EMOTIONAL MESSAGE -->
+    <section id="scene-7" class="scene" data-scene="7" aria-label="Emotional Birthday Blessing">
+      <div class="scene-inner scene-blessing-inner">
+        <div class="blessing-card">
+          <div class="blessing-aura" aria-hidden="true"></div>
+          <p class="blessing-line" data-blessing="1">
+            May your life always be filled with happiness, endless smiles and beautiful surprises.
+          </p>
+          <p class="blessing-line" data-blessing="2">
+            Keep shining. Keep smiling. Keep being YOU. ❤️
+          </p>
+          <p class="blessing-highlight" data-blessing="3">
+            YOU DESERVE ALL THE HAPPINESS IN THE WORLD.
+          </p>
+
+          <div class="cta-wrap" data-blessing="4">
+            <button id="btn-to-finale" class="btn-primary" type="button">
+              <span class="btn-shimmer" aria-hidden="true"></span>
+              <span class="btn-text">ONE LAST THING... ❤️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 08 — FINAL DEVELOPER END SCREEN (TANUSSXCODER) -->
+    <section id="scene-8" class="scene" data-scene="8" aria-label="Final Dedication">
+      <div class="scene-inner scene-finale-inner">
+        <p class="finale-preface" id="finale-preface">
+          A LITTLE SURPRISE, MADE WITH A LOT OF LOVE. ❤️
+        </p>
+
+        <div class="finale-credit-wrap" id="finale-credit-wrap">
+          <span class="finale-sublabel">Created &amp; Crafted by</span>
+          <h2 class="finale-signature" id="finale-signature" aria-label="TanussXCoder"></h2>
+        </div>
+
+        <div class="finale-closing" id="finale-closing">
+          <p class="finale-note">
+            Just a little corner of the internet, made to make your day more special.
+          </p>
+          <p class="finale-author">Made with ❤️ by Tanuss</p>
+        </div>
+
+        <div class="cta-wrap" id="finale-replay-wrap">
+          <button id="btn-replay" class="btn-secondary" type="button">
+            <span>REPLAY EXPERIENCE ↺</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Enlarged Memory Photo Lightbox -->
+  <div id="gallery-lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Enlarged memory photo">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button id="btn-lightbox-close" class="lightbox-close" type="button" aria-label="Close photo view">×</button>
+      <button id="btn-lightbox-prev" class="lightbox-arrow prev" type="button" aria-label="Previous photo">‹</button>
+      <div class="lightbox-img-frame" id="lightbox-img-frame">
+        <img id="lightbox-img" src="" alt="Smruti memory photograph" />
+      </div>
+      <button id="btn-lightbox-next" class="lightbox-arrow next" type="button" aria-label="Next photo">›</button>
+      <div id="lightbox-counter" class="lightbox-counter">1 / 8</div>
+    </div>
+  </div>
+
+  <!-- Vendor & Modular Application Scripts -->
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

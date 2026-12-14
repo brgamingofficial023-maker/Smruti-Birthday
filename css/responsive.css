@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Mobile-First Responsive Breakpoints (360px, 375px, 390px, 430px, Tablet, Desktop)
+   ========================================================================== */
+
+/* Tablet & Smaller Laptops (<= 900px) */
+@media (max-width: 900px) {
+  .scene-photo-inner {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .photo-reveal-copy {
+    text-align: center;
+    align-items: center;
+    max-width: 520px;
+  }
+
+  .photo-reveal-copy .cta-wrap {
+    justify-content: center;
+  }
+
+  .hero-frame-border {
+    width: clamp(200px, 44vw, 270px);
+  }
+}
+
+/* Smartphones (<= 600px: covers 430px, 390px, 375px, 360px) */
+@media (max-width: 600px) {
+  .filigree-frame {
+    inset: 8px;
+  }
+
+  .filigree {
+    width: 54px;
+    height: 54px;
+  }
+
+  .top-hud {
+    padding: calc(10px + var(--safe-top)) calc(12px + var(--safe-right)) 8px calc(12px + var(--safe-left));
+    gap: 8px;
+  }
+
+  .hud-pill-btn {
+    height: 36px;
+    padding: 0 11px;
+    font-size: 0.78rem;
+  }
+
+  .hud-pill-btn .btn-label {
+    display: none;
+  }
+
+  .scene-progress {
+    height: 36px;
+    padding: 0 10px;
+    gap: 7px;
+  }
+
+  .scene-counter {
+    font-size: 0.72rem;
+  }
+
+  .scene-dots {
+    gap: 4px;
+  }
+
+  .scene-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .scene-dot.is-active {
+    width: 13px;
+  }
+
+  .vinyl-player {
+    padding: 5px 10px 5px 5px;
+    gap: 7px;
+  }
+
+  .vinyl-disc-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .music-status {
+    font-size: 0.68rem;
+  }
+
+  .volume-slider {
+    width: 44px;
+  }
+
+  .audio-notice {
+    max-width: 225px;
+    font-size: 0.64rem;
+  }
+
+  .scene {
+    padding: calc(64px + var(--safe-top)) 14px calc(18px + var(--safe-bottom)) 14px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    max-width: 310px;
+    min-height: 48px;
+    padding: 12px 20px;
+    font-size: 0.85rem;
+  }
+
+  .gift-content-card,
+  .cake-content-card {
+    padding: 16px 18px;
+  }
+
+  .hero-frame-border {
+    width: min(56vw, 225px);
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  .photo-reveal-copy {
+    gap: 8px;
+  }
+
+  .photo-reveal-copy .cta-wrap {
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  .letter-paper {
+    padding: 16px 18px;
+    border-radius: 18px;
+  }
+
+  .letter-body {
+    font-size: 1rem;
+    line-height: 1.56;
+  }
+
+  /* Gallery Mobile Framing */
+  .gallery-deck-wrap {
+    min-height: 245px;
+  }
+
+  .gallery-viewport {
+    max-height: 330px;
+  }
+
+  .memory-card {
+    width: min(54vw, 210px);
+    padding: 7px;
+    border-radius: 16px;
+  }
+
+  .gallery-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    font-size: 1.4rem;
+  }
+
+  .gallery-nav-btn.prev {
+    left: 2px;
+  }
+
+  .gallery-nav-btn.next {
+    right: 2px;
+  }
+
+  .gallery-nav-btn:hover {
+    transform: translateY(-50%) scale(1.06);
+  }
+
+  .gallery-nav-btn:active {
+    transform: translateY(-50%) scale(0.94);
+  }
+
+  .lightbox-content {
+    max-width: 96vw;
+    gap: 8px;
+  }
+
+  .lightbox-img-frame {
+    max-width: 78vw;
+    padding: 6px;
+  }
+
+  .lightbox-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 1.4rem;
+  }
+
+  .blessing-card {
+    padding: 20px 12px;
+    gap: 14px;
+  }
+
+  .finale-signature {
+    font-size: clamp(2rem, 10vw, 2.75rem);
+    letter-spacing: 0.08em;
+  }
+}
+
+/* Compact Phones (<= 380px / short viewport height <= 680px) */
+@media (max-width: 380px), (max-height: 680px) {
+  .scene-progress .scene-dots {
+    display: none;
+  }
+
+  .welcome-title {
+    font-size: clamp(1.85rem, 8.2vw, 2.4rem);
+  }
+
+  .lead-line {
+    font-size: 1.05rem;
+  }
+
+  .hero-frame-border {
+    width: min(48vw, 188px);
+  }
+
+  .poetic-line {
+    font-size: 1.04rem;
+  }
+
+  .gallery-viewport {
+    max-height: 270px;
+  }
+
+  .memory-card {
+    width: min(48vw, 178px);
+  }
+
+  .section-heading {
+    font-size: 1.45rem;
+  }
+
+  .section-subheading {
+    font-size: 0.84rem;
+  }
+
+  .finale-preface {
+    letter-spacing: 0.14em;
+    font-size: 0.78rem;
+  }
+}
